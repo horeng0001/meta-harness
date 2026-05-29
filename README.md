@@ -44,6 +44,8 @@ Compared to the original Claude Code-based Harness, this project adds:
 - [Changelog](CHANGELOG.md)
 - [Harness Output Specs](docs/harness/README.md)
 - [Starter Research Example](docs/harness/starter-research/README.md)
+- [Code Review Example](docs/harness/code-review/README.md)
+- [Codex Quickstart](docs/compatibility/codex-quickstart.md)
 - [AGENTS Authoring Guide](.agents/skills/harness/references/agents-md-guide.md)
 - [Orchestrator Template](.agents/skills/harness/references/orchestrator-template.md)
 
@@ -117,7 +119,7 @@ The main skill preserves the 6-phase workflow:
 
 Pattern guidance lives in [.agents/skills/harness/references/agent-design-patterns.md](.agents/skills/harness/references/agent-design-patterns.md). Output-spec conventions live in [docs/harness/README.md](docs/harness/README.md).
 Use the AGENTS guide when you need a short always-loaded repo contract, and keep evolving retry or recovery logic in rippable harness docs instead of the root file.
-Start from the [orchestrator template](.agents/skills/harness/references/orchestrator-template.md) when you need a durable workflow spec, or adapt the [starter research example](docs/harness/starter-research/README.md) when you want a concrete minimal package.
+Start from the [orchestrator template](.agents/skills/harness/references/orchestrator-template.md) when you need a durable workflow spec, adapt the [starter research example](docs/harness/starter-research/README.md) when you want a concrete minimal package, or use the [code review example](docs/harness/code-review/README.md) when you want parallel review lanes with a final severity-ordered synthesis.
 
 ## Validation
 

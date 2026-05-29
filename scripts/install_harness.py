@@ -88,6 +88,8 @@ def remove_path(path: Path) -> None:
 
 
 def install_destination(source: Path, destination: Path, mode: str) -> None:
+  if destination.resolve() == source.resolve():
+    return
   destination.parent.mkdir(parents=True, exist_ok=True)
   if mode == "copy":
     shutil.copytree(
@@ -184,7 +186,8 @@ def main() -> int:
   existing = [
     destination
     for _, destination in destinations
-    if destination.exists() or destination.is_symlink()
+    if (destination.exists() or destination.is_symlink())
+    and destination.resolve() != SOURCE_SKILL_DIR.resolve()
   ]
   if args.dry_run:
     print_dry_run_summary(

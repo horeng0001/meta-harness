@@ -52,6 +52,26 @@ def run_install(
   return result
 
 
+def isolated_home_env(home_root: Path) -> dict[str, str]:
+  env = os.environ.copy()
+  env["HOME"] = str(home_root)
+  env["USERPROFILE"] = str(home_root)
+  env["HOMEDRIVE"] = home_root.drive or env.get("HOMEDRIVE", "")
+  env["HOMEPATH"] = str(home_root)[len(home_root.drive) :] if home_root.drive else str(home_root)
+  return env
+
+
+def symlink_supported(tmp_root: Path) -> bool:
+  source = tmp_root / "symlink-source"
+  target = tmp_root / "symlink-target"
+  source.mkdir()
+  try:
+    target.symlink_to(source, target_is_directory=True)
+  except OSError:
+    return False
+  return target.is_symlink()
+
+
 def assert_standard_install(project_root: Path) -> None:
   shared_root = project_root / ".agents" / "skills" / "harness"
   shared_skill = project_root / ".agents" / "skills" / "harness" / "SKILL.md"
@@ -149,8 +169,7 @@ def main() -> int:
 
     home_root = tmp_root / "home"
     home_root.mkdir()
-    home_env = os.environ.copy()
-    home_env["HOME"] = str(home_root)
+    home_env = isolated_home_env(home_root)
     user_standard = run_install("--scope", "user", "--layout", "standard", env=home_env)
     assert_agents_note(user_standard.stdout)
     shared_user_skill = home_root / ".agents" / "skills" / "harness" / "SKILL.md"
@@ -171,8 +190,7 @@ def main() -> int:
 
     codex_home_root = tmp_root / "home-codex"
     codex_home_root.mkdir()
-    codex_env = os.environ.copy()
-    codex_env["HOME"] = str(codex_home_root)
+    codex_env = isolated_home_env(codex_home_root)
     user_codex = run_install("--scope", "user", "--layout", "codex", env=codex_env)
     assert_true(
       (codex_home_root / ".agents" / "skills" / "harness" / "SKILL.md").exists(),
@@ -245,19 +263,20 @@ def main() -> int:
       "Expected Aider follow-up output to include the project config path.",
     )
 
-    project_symlink = tmp_root / "project-symlink"
-    project_symlink.mkdir()
-    run_install(
-      "--scope",
-      "project",
-      "--target",
-      str(project_symlink),
-      "--layout",
-      "standard",
-      "--mode",
-      "symlink",
-    )
-    assert_shared_install(project_symlink, expect_symlink=True)
+    if symlink_supported(tmp_root):
+      project_symlink = tmp_root / "project-symlink"
+      project_symlink.mkdir()
+      run_install(
+        "--scope",
+        "project",
+        "--target",
+        str(project_symlink),
+        "--layout",
+        "standard",
+        "--mode",
+        "symlink",
+      )
+      assert_shared_install(project_symlink, expect_symlink=True)
 
   print("OK: Harness installer smoke tests passed.")
   return 0
