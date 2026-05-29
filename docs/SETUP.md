@@ -146,9 +146,26 @@ Before pushing meaningful changes, run:
 ```powershell
 python scripts\validate_codex_port.py
 python scripts\test_install_harness.py
+python scripts\test_export_harness_brain.py
 ```
 
-Both passed after the Codex quickstart and code review harness example were added.
+All three commands passed after the Codex quickstart, code review harness example, and Second Brain exporter were added.
+
+## Second Brain Export
+
+This fork includes a Connect AI-inspired export script for carrying Harness context into a local Second Brain folder:
+
+```powershell
+python scripts\export_harness_brain.py --brain-dir "$HOME\.connect-ai-brain"
+```
+
+It exports `AGENTS.md`, `README.md`, `docs/SETUP.md`, `docs/harness/`, and `_workspace/` if present. Git commit and push for the Second Brain are opt-in:
+
+```powershell
+python scripts\export_harness_brain.py --git-commit --git-push
+```
+
+The script never force-pushes.
 
 ## Upstream Notes
 

@@ -4,7 +4,7 @@ Generated harness-specific team specs and role briefs belong under `docs/harness
 
 Repo-level version history for the meta-harness project lives in [CHANGELOG.md](../../CHANGELOG.md).
 
-Start from the [orchestrator template](../../.agents/skills/harness/references/orchestrator-template.md) when you need a durable phase-and-handoff spec. Use the [AGENTS Authoring Guide](../../.agents/skills/harness/references/agents-md-guide.md) when the target repository needs short always-loaded repo guidance. See the [starter research example](starter-research/README.md) for a minimal concrete package that includes a team spec, one role brief, and `_workspace/` artifact mapping. See the [code review example](code-review/README.md) for a Codex-friendly Fan-out/Fan-in review package.
+Start from the [orchestrator template](../../.agents/skills/harness/references/orchestrator-template.md) when you need a durable phase-and-handoff spec. Use the [AGENTS Authoring Guide](../../.agents/skills/harness/references/agents-md-guide.md) when the target repository needs short always-loaded repo guidance. See the [starter research example](starter-research/README.md) for a minimal concrete package that includes a team spec, one role brief, and `_workspace/` artifact mapping. See the [code review example](code-review/README.md) for a Codex-friendly Fan-out/Fan-in review package. See the [Second Brain sync example](second-brain-sync/README.md) when Harness artifacts need to travel into a local knowledge folder.
 
 Typical generated files include:
 

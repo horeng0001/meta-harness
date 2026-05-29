@@ -40,12 +40,14 @@ Compared to the original Claude Code-based Harness, this project adds:
 
 - [Installation](docs/installation.md)
 - [Setup and Handoff Notes](docs/SETUP.md)
+- [Integration Notes](docs/integrations/README.md)
 - [Compatibility Guides](docs/compatibility/README.md)
 - [Sample Prompts](docs/sample-prompts.md)
 - [Changelog](CHANGELOG.md)
 - [Harness Output Specs](docs/harness/README.md)
 - [Starter Research Example](docs/harness/starter-research/README.md)
 - [Code Review Example](docs/harness/code-review/README.md)
+- [Second Brain Sync Harness](docs/harness/second-brain-sync/README.md)
 - [Codex Quickstart](docs/compatibility/codex-quickstart.md)
 - [AGENTS Authoring Guide](.agents/skills/harness/references/agents-md-guide.md)
 - [Orchestrator Template](.agents/skills/harness/references/orchestrator-template.md)
@@ -126,10 +128,11 @@ Start from the [orchestrator template](.agents/skills/harness/references/orchest
 
 ```shell
 python3 scripts/test_install_harness.py
+python3 scripts/test_export_harness_brain.py
 python3 scripts/validate_codex_port.py
 ```
 
-The smoke test checks the installer across project and user scopes. The validator checks required files, README links, the short `AGENTS.md` contract, main-skill headings, pattern coverage, and the absence of removed runtime-specific paths in the canonical docs.
+The smoke tests check the installer and Second Brain exporter. The validator checks required files, README links, the short `AGENTS.md` contract, main-skill headings, pattern coverage, and the absence of removed runtime-specific paths in the canonical docs.
 
 ## License
 
