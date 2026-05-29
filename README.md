@@ -39,6 +39,7 @@ Compared to the original Claude Code-based Harness, this project adds:
 ## Docs
 
 - [Installation](docs/installation.md)
+- [Setup and Handoff Notes](docs/SETUP.md)
 - [Compatibility Guides](docs/compatibility/README.md)
 - [Sample Prompts](docs/sample-prompts.md)
 - [Changelog](CHANGELOG.md)
